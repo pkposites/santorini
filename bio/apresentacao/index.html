@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Prévia · Link da Bio · Santorini</title>
+  <meta name="description" content="Prévia do novo link da bio do Santorini para a equipe e parceiros.">
+  <link rel="icon" href="../assets/emblem.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #0A1A2C; --night-2: #0F2540; --panel: #102640;
+      --sand: #F4ECDD; --sand-dim: rgba(244,236,221,.7); --sand-faint: rgba(244,236,221,.12);
+      --gold: #D4AE6A; --gold-soft: rgba(212,174,106,.16); --ok: #8FD3A8; --warn: #E9C46A;
+      --serif: "Cormorant Garamond", Georgia, serif; --sans: "Jost", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { background: #07131F; }
+    body {
+      margin: 0; color: var(--sand); font-family: var(--sans); line-height: 1.55;
+      background:
+        radial-gradient(ellipse 60% 35% at 50% -5%, rgba(212,174,106,.22), transparent 70%),
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(62,120,174,.28), transparent 75%),
+        linear-gradient(180deg, var(--night-2), var(--night) 1400px, #07131F);
+      background-color: #07131F;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 48px 16px 64px; }
+    a { color: var(--gold); }
+
+    .hero { text-align: center; max-width: 720px; margin: 0 auto; }
+    .hero img { width: 76px; height: 76px; border-radius: 50%; box-shadow: 0 0 48px rgba(212,174,106,.3); }
+    .eyebrow { margin: 18px 0 0; font-size: .74rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+    h1 { margin: 6px 0 0; font-family: var(--serif); font-weight: 500; font-size: clamp(2.3rem, 7vw, 3.6rem); line-height: 1.05; }
+    h1 em { color: var(--gold); }
+    .lead { margin: 14px auto 0; max-width: 560px; color: var(--sand-dim); font-size: 1.02rem; }
+    .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 20px; }
+    .meta span { padding: 5px 14px; border-radius: 999px; border: 1px solid var(--sand-faint); font-size: .8rem; color: var(--sand-dim); }
+    .meta .v { border-color: var(--gold); color: var(--gold); }
+    .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 14px 26px; border-radius: 999px;
+      background: linear-gradient(135deg, #E6C78C, var(--gold) 55%, #B98F48); color: var(--night); font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase; font-size: .85rem; text-decoration: none; box-shadow: 0 14px 30px -14px rgba(212,174,106,.7); }
+    .url { display: block; margin-top: 10px; font-size: .85rem; color: var(--sand-dim); word-break: break-all; }
+
+    h2 { margin: 72px 0 6px; text-align: center; font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 5vw, 2.5rem); }
+    .sub { margin: 0 auto 28px; max-width: 600px; text-align: center; color: var(--sand-dim); font-size: .95rem; }
+
+    /* Celulares */
+    .phones { display: flex; gap: 28px; justify-content: center; overflow-x: auto; padding: 8px 4px 20px; scroll-snap-type: x mandatory; }
+    .phone-col { flex: none; scroll-snap-align: center; text-align: center; }
+    .phone { width: 300px; height: 620px; padding: 10px; border-radius: 44px; background: #05101C;
+      box-shadow: 0 0 0 2px rgba(244,236,221,.14), 0 40px 80px -30px rgba(0,0,0,.8), 0 0 60px -20px rgba(212,174,106,.25); position: relative; }
+    .phone::before { content: ""; position: absolute; top: 18px; left: 50%; width: 90px; height: 22px; margin-left: -45px; border-radius: 999px; background: #05101C; z-index: 2; }
+    .screen { width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: var(--night); }
+    .screen iframe { width: 390px; height: 836px; border: 0; transform: scale(.7179); transform-origin: 0 0; display: block; }
+    .phone-col b { display: block; margin-top: 16px; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+    .phone-col span { display: block; max-width: 300px; margin: 2px auto 0; font-size: .85rem; color: var(--sand-dim); }
+    .hint { text-align: center; font-size: .8rem; color: var(--sand-dim); }
+
+    /* Grade de recursos */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card { padding: 22px; border-radius: 18px; background: rgba(7,19,31,.5); border: 1px solid var(--sand-faint); }
+    .card .n { font-family: var(--serif); font-size: 1.9rem; line-height: 1; color: var(--gold); }
+    .card h3 { margin: 8px 0 4px; font-family: var(--serif); font-weight: 600; font-size: 1.3rem; }
+    .card p { margin: 0; font-size: .9rem; color: var(--sand-dim); }
+
+    /* Tabela */
+    .table { overflow-x: auto; border-radius: 18px; border: 1px solid var(--sand-faint); }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 560px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--sand-faint); vertical-align: top; }
+    th { background: var(--panel); font-weight: 500; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--sand-dim); }
+    tr:last-child td { border-bottom: 0; }
+    td.d { font-family: var(--serif); font-size: 1.2rem; color: var(--gold); white-space: nowrap; }
+    td b { font-weight: 500; }
+    .star td { background: var(--gold-soft); }
+    .muted td { color: var(--sand-dim); }
+
+    /* Pendências */
+    .todo { display: grid; gap: 10px; max-width: 760px; margin: 0 auto; padding: 0; list-style: none; }
+    .todo li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 16px 18px; border-radius: 14px; background: rgba(7,19,31,.5); border: 1px solid var(--sand-faint); font-size: .95rem; }
+    .todo li::before { content: "?"; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--warn); color: var(--warn); font-weight: 600; font-size: .8rem; }
+    .todo li.ok::before { content: "✓"; border-color: var(--ok); color: var(--ok); }
+    .todo small { display: block; color: var(--sand-dim); font-size: .82rem; }
+
+    footer { margin-top: 72px; text-align: center; font-size: .8rem; color: var(--sand-dim); }
+
+    @media (max-width: 700px) {
+      .wrap { padding-top: 32px; }
+      .phones { justify-content: flex-start; gap: 18px; }
+      h2 { margin-top: 56px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <img src="../assets/emblem.svg" alt="Santorini" width="76" height="76">
+      <p class="eyebrow">Prévia para equipe e parceiros</p>
+      <h1>O novo <em>link da bio</em> do Santorini</h1>
+      <p class="lead">Uma página única com a programação completa da semana, reservas pelo WhatsApp e tudo o que o cliente precisa para escolher a noite dele. Ela substitui o Linktree.</p>
+      <div class="meta">
+        <span class="v">Versão 1</span>
+        <span>Atualizada em 09/12/2026</span>
+        <span>Feita para celular</span>
+      </div>
+      <a class="cta" href="../" target="_blank" rel="noopener">Abrir a página ao vivo →</a>
+      <span class="url">santorini-oficial.netlify.app</span>
+    </section>
+
+    <h2>Como o cliente vê</h2>
+    <p class="sub">A página muda sozinha conforme o dia: mostra se a casa está aberta, destaca a noite de hoje e começa a programação por ela. Dá para rolar e clicar dentro de cada celular.</p>
+    <div class="phones">
+      <div class="phone-col">
+        <div class="phone"><div class="screen"><iframe src="../?preview=1&amp;dia=4" title="Prévia numa quinta-feira" loading="lazy"></iframe></div></div>
+        <b>Numa quinta-feira</b>
+        <span>Quinta das Patroas em destaque e já aberta, com todos os detalhes do open.</span>
+      </div>
+      <div class="phone-col">
+        <div class="phone"><div class="screen"><iframe src="../?preview=1&amp;dia=5" title="Prévia numa sexta-feira" loading="lazy"></iframe></div></div>
+        <b>Numa sexta-feira</b>
+        <span>"Aberto hoje · Sextorini", com a próxima atração e o botão de reserva da noite.</span>
+      </div>
+      <div class="phone-col">
+        <div class="phone"><div class="screen"><iframe src="../?preview=1&amp;dia=1" title="Prévia numa segunda-feira" loading="lazy"></iframe></div></div>
+        <b>Numa segunda-feira</b>
+        <span>Casa fechada: avisa que abre na quarta e já mostra a semana que vem.</span>
+      </div>
+    </div>
+    <p class="hint">No celular, deslize para o lado para ver as três telas.</p>
+
+    <h2>O que a página faz</h2>
+    <p class="sub">Pensada para transformar visita no perfil em reserva.</p>
+    <div class="grid">
+      <div class="card"><div class="n">01</div><h3>Programação da semana</h3><p>Cada dia vira um card que abre com os detalhes, as próximas atrações e um botão para reservar aquela noite.</p></div>
+      <div class="card"><div class="n">02</div><h3>Quinta das Patroas em destaque</h3><p>Card dourado, já aberto, explicando como funciona o open para as mulheres das 20h às 22h.</p></div>
+      <div class="card"><div class="n">03</div><h3>Reserva em um toque</h3><p>Mesa, lounge, camarote e aniversário vão direto para o WhatsApp da casa, com a mensagem pronta.</p></div>
+      <div class="card"><div class="n">04</div><h3>Sempre atual</h3><p>Mostra se a casa está aberta hoje, destaca a noite do dia e tira sozinha as atrações que já passaram.</p></div>
+      <div class="card"><div class="n">05</div><h3>Tudo num lugar</h3><p>Cardápio, Comunidade VIP, Instagram e como chegar, com a cara do Santorini.</p></div>
+      <div class="card"><div class="n">06</div><h3>Medição para anúncios</h3><p>O Pixel da Meta registra visitas, quais noites o cliente abre e cada clique de reserva, para criar públicos e medir campanhas.</p></div>
+    </div>
+
+    <h2>Programação publicada</h2>
+    <p class="sub">Montada a partir das publicações oficiais no Instagram. Ajustes podem ser feitos a qualquer momento.</p>
+    <div class="table">
+      <table>
+        <thead><tr><th>Dia</th><th>Noite</th><th>O que acontece</th></tr></thead>
+        <tbody>
+          <tr><td class="d">Qua</td><td><b>Me Leva pro Santorini</b></td><td>Pagode a partir das 17h</td></tr>
+          <tr class="star"><td class="d">Qui</td><td><b>Quinta das Patroas</b> ⭐</td><td>Bebida liberada para mulheres que chegarem das 20h às 22h: caipirinha de limão, gin tropical e melancita</td></tr>
+          <tr><td class="d">Sex</td><td><b>Sextorini</b></td><td>Modão sertanejo ao vivo. Próxima atração: Farias, 11/12</td></tr>
+          <tr><td class="d">Sáb</td><td><b>Santo Sábado</b></td><td>Almoço a partir das 11h30; à noite, pagode e sertanejo</td></tr>
+          <tr><td class="d">Dom</td><td><b>Samba do Santorini</b></td><td>Almoço a partir das 11h30 e samba ao vivo</td></tr>
+          <tr class="muted"><td class="d">Seg · Ter</td><td>Fechado</td><td>A casa funciona de quarta a domingo</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Próximos passos</h2>
+    <p class="sub">O que falta para colocar a página na bio do Instagram.</p>
+    <ul class="todo">
+      <li class="ok"><div>Página no ar, com a identidade visual do Santorini e o Pixel da Meta funcionando</div></li>
+      <li><div>Horário de abertura à noite de sexta, sábado e domingo<small>Hoje aparece só o horário do almoço no fim de semana.</small></div></li>
+      <li><div>Detalhes de "como funciona" da Quinta das Patroas<small>Confirmar se o open continua com caipirinha de limão, gin tropical e melancita.</small></div></li>
+      <li><div>Atrações confirmadas de cada noite<small>Nome do artista e data. Cada uma some sozinha da página depois do dia.</small></div></li>
+      <li><div>Logo oficial em boa resolução<small>O emblema atual é uma recriação provisória.</small></div></li>
+      <li><div>Domínio próprio (opcional)<small>Por exemplo, um endereço com o nome do Santorini no lugar de netlify.app.</small></div></li>
+    </ul>
+
+    <footer>
+      <p>Santorini · O Mediterrâneo em Meriti</p>
+      <p>Prévia interna. As visitas a esta página não entram nas métricas do Pixel.</p>
+    </footer>
+  </div>
+</body>
+</html>

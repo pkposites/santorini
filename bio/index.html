@@ -173,12 +173,15 @@
   (function () {
     "use strict";
     var S = window.SANTORINI;
+    // Modo prévia (usado na página /apresentacao): ?preview=1 desliga o Pixel; ?dia=1..7 simula o dia da semana
+    var Q = new URLSearchParams(location.search);
+    var PREVIEW = Q.get("preview") === "1";
     var $ = function (id) { return document.getElementById(id); };
     var DIAS = ["", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
     var DIAS_CURTOS = ["", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
 
     /* ---------- Meta Pixel ---------- */
-    if (S.pixel) {
+    if (S.pixel && !PREVIEW) {
       !function (f, b, e, v, n, t, s) {
         if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
         if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
@@ -196,6 +199,7 @@
       return { dia: { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 }[p.weekday], iso: p.year + "-" + p.month + "-" + p.day };
     }
     var now = agoraSP();
+    if (/^[1-7]$/.test(Q.get("dia") || "")) now.dia = +Q.get("dia");
 
     /* ---------- Ícones ---------- */
     var I = {
