@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Santorini · Bar &amp; Restaurante</title>
-  <meta name="description" content="Santorini – O Mediterrâneo em Meriti. Programação da semana, Lista VIP, reservas de lounge e camarote, cardápio e como chegar.">
+  <meta name="description" content="Santorini – O Mediterrâneo em Meriti. Programação da semana, Quinta das Patroas, reservas de lounge e camarote, cardápio e como chegar.">
   <meta name="theme-color" content="#0A1A2C">
   <meta property="og:title" content="Santorini · O Mediterrâneo em Meriti">
-  <meta property="og:description" content="Programação da semana, Lista VIP, reservas e cardápio.">
+  <meta property="og:description" content="Programação da semana, reservas e cardápio.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,15 +46,14 @@
     .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; }
     .pills span { font-size: .75rem; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--sand-faint); color: var(--sand-dim); }
 
-    /* Hoje */
-    .hoje { margin-top: 28px; padding: 20px; border-radius: 20px; text-align: center;
-      background: linear-gradient(135deg, rgba(212,174,106,.22), rgba(212,174,106,.06)); border: 1px solid rgba(212,174,106,.45); }
-    .hoje small { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
-    .hoje h2 { margin: 4px 0 0; font-family: var(--serif); font-weight: 600; font-size: 1.9rem; line-height: 1.1; }
-    .hoje p { margin: 6px 0 0; font-size: .9rem; color: var(--sand-dim); }
+    /* Status */
+    .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 7px 16px; border-radius: 999px; background: var(--sand-faint); font-size: .85rem; }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }
+    .status.on::before { background: var(--ok); box-shadow: 0 0 0 4px rgba(143,211,168,.18); }
 
     /* Botões */
-    .links { display: grid; gap: 10px; margin-top: 22px; }
+    .links { display: grid; gap: 10px; }
+    .cta-top { margin-top: 24px; }
     .link {
       display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 12px 18px;
       border-radius: 16px; border: 1px solid var(--sand-faint); background: rgba(244,236,221,.06);
@@ -71,27 +70,47 @@
     .link.primary { background: linear-gradient(135deg, #E6C78C, var(--gold) 55%, #B98F48); border: 0; color: var(--night); box-shadow: 0 14px 30px -14px rgba(212,174,106,.7); }
     .link.primary em, .link.primary .arrow { color: rgba(10,26,44,.7); }
     .link.primary .ic { background: rgba(10,26,44,.12); color: var(--night); }
-    .badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-    .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-    .badge.on { color: #1d6b3d; } .badge.off { color: #8a2d22; }
 
     /* Programação */
-    .section-title { margin: 40px 0 4px; text-align: center; font-family: var(--serif); font-weight: 500; font-size: 2rem; }
-    .section-sub { margin: 0 0 18px; text-align: center; font-size: .78rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+    .section-title { margin: 40px 0 2px; text-align: center; font-family: var(--serif); font-weight: 500; font-size: 2.1rem; }
+    .section-sub { margin: 0 0 18px; text-align: center; font-size: .76rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
     .agenda { display: grid; gap: 10px; }
-    .evento { display: grid; grid-template-columns: 58px 1fr; gap: 14px; padding: 16px; border-radius: 16px; background: rgba(7,19,31,.45); border: 1px solid var(--sand-faint); }
-    .evento.hoje-ev { border-color: var(--gold); }
-    .evento.destaque { background: linear-gradient(135deg, rgba(212,174,106,.16), rgba(7,19,31,.45)); }
-    .dia { text-align: center; padding-top: 2px; }
-    .dia b { display: block; font-family: var(--serif); font-size: 1.5rem; line-height: 1; color: var(--gold); }
-    .dia span { display: block; margin-top: 4px; font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--sand-dim); }
-    .evento h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 1.35rem; line-height: 1.15; }
-    .evento .hora { margin: 2px 0 0; font-size: .82rem; color: var(--gold); }
-    .evento p { margin: 6px 0 0; font-size: .88rem; color: var(--sand-dim); }
-    .evento a { display: inline-block; margin-top: 10px; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); text-decoration: none; }
-    .tag-hoje { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--gold); color: var(--night); font-family: var(--sans); font-size: .62rem; font-weight: 600; letter-spacing: .12em; vertical-align: middle; }
+    details.dia-card { border-radius: 18px; background: rgba(7,19,31,.5); border: 1px solid var(--sand-faint); overflow: hidden; transition: border-color .2s; }
+    details.dia-card[open] { border-color: rgba(212,174,106,.5); }
+    details.dia-card.destaque { background: linear-gradient(150deg, rgba(212,174,106,.22), rgba(7,19,31,.55) 60%); border-color: var(--gold); box-shadow: 0 20px 40px -24px rgba(212,174,106,.55); }
+    summary { list-style: none; display: grid; grid-template-columns: 52px 1fr 24px; align-items: center; gap: 12px; padding: 16px; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; border-radius: 18px; }
+    .d { text-align: center; }
+    .d b { display: block; font-family: var(--serif); font-size: 1.45rem; line-height: 1; color: var(--gold); }
+    .d span { display: block; margin-top: 4px; font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--sand-dim); }
+    .nm h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 1.3rem; line-height: 1.1; }
+    .destaque .nm h3 { font-size: 1.55rem; }
+    .nm p { margin: 3px 0 0; font-size: .8rem; color: var(--sand-dim); }
+    .nm .hr { color: var(--gold); }
+    .chev { width: 24px; height: 24px; color: var(--gold); transition: transform .25s; }
+    details[open] .chev { transform: rotate(180deg); }
+    .tag { display: inline-block; margin: 0 0 5px; padding: 2px 9px; border-radius: 999px; font-size: .6rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; background: var(--gold); color: var(--night); }
+    .tag.alt { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+    .corpo { padding: 0 16px 18px 80px; animation: abre .3s ease; }
+    .corpo .resumo { margin: 0 0 10px; font-size: .92rem; color: var(--sand); }
+    .corpo ul { margin: 0; padding: 0; list-style: none; }
+    .corpo li { position: relative; padding: 6px 0 6px 20px; font-size: .88rem; color: var(--sand-dim); border-top: 1px solid var(--sand-faint); }
+    .corpo li::before { content: "✦"; position: absolute; left: 0; top: 6px; color: var(--gold); font-size: .8rem; }
+    .shows { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: rgba(212,174,106,.1); }
+    .shows small { display: block; font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+    .shows div { margin-top: 4px; font-size: .92rem; }
+    .shows b { font-family: var(--serif); font-size: 1.15rem; }
+    .btn-dia { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; min-height: 46px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); font-size: .82rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+    .destaque .btn-dia { background: var(--gold); color: var(--night); }
+    .btn-dia svg { width: 16px; height: 16px; }
+    .fechado { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 14px; border: 1px dashed var(--sand-faint); color: var(--sand-dim); font-size: .85rem; }
+    .fechado b { font-family: var(--serif); font-size: 1.2rem; text-align: center; opacity: .6; }
     .mais { margin: 14px 0 0; text-align: center; font-size: .85rem; color: var(--sand-dim); }
     .mais a { color: var(--gold); }
+    .secundarios { margin-top: 36px; }
+    @keyframes abre { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 360px) { .corpo { padding-left: 16px; } }
 
     /* Local */
     .local { display: block; margin-top: 36px; padding: 20px; border-radius: 18px; border: 1px solid var(--sand-faint); background: rgba(7,19,31,.4); color: inherit; text-decoration: none; }
@@ -107,8 +126,8 @@
     footer .fine { opacity: .7; font-size: .7rem; }
 
     @media (prefers-reduced-motion: no-preference) {
-      header, .hoje, .links, .agenda { animation: rise .7s ease-out both; }
-      .hoje { animation-delay: .08s; } .links { animation-delay: .14s; } .agenda { animation-delay: .2s; }
+      header, .cta-top, .agenda { animation: rise .7s ease-out both; }
+      .cta-top { animation-delay: .08s; } .agenda { animation-delay: .16s; }
     }
     @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   </style>
@@ -123,16 +142,17 @@
       <h1 class="brand">Santorini</h1>
       <p class="tagline">O Mediterrâneo em Meriti</p>
       <div class="pills"><span>Drinks</span><span>Gastronomia</span><span>Música ao vivo</span></div>
+      <div class="status" id="status" role="status"></div>
     </header>
 
-    <section class="hoje" id="hoje" hidden aria-live="polite"></section>
-
-    <nav class="links" id="links" aria-label="Links principais"></nav>
+    <nav class="links cta-top" id="ctaTop" aria-label="Reservas"></nav>
 
     <h2 class="section-title">Programação</h2>
-    <p class="section-sub">Toda semana no Santorini</p>
+    <p class="section-sub" id="funcionamento">Toda semana no Santorini</p>
     <div class="agenda" id="agenda"></div>
-    <p class="mais">Novidades e atrações da semana no <a id="igMais" href="#" target="_blank" rel="noopener">nosso Instagram</a>.</p>
+    <p class="mais">Atrações confirmadas toda semana no <a id="igMais" href="#" target="_blank" rel="noopener">nosso Instagram</a>.</p>
+
+    <nav class="links secundarios" id="links" aria-label="Mais links"></nav>
 
     <a class="local" id="local" href="#" target="_blank" rel="noopener" data-track="como_chegar">
       <small>Como chegar</small>
@@ -171,73 +191,92 @@
     /* ---------- Data em Brasília ---------- */
     function agoraSP() {
       var p = {};
-      new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit" })
         .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-      return { dia: { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 }[p.weekday], h: +p.hour, m: +p.minute };
+      return { dia: { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 }[p.weekday], iso: p.year + "-" + p.month + "-" + p.day };
     }
     var now = agoraSP();
-    // Lista VIP: segunda 17h → quinta 19h
-    var min = (now.dia - 1) * 1440 + now.h * 60 + now.m;
-    var listaAberta = min >= 17 * 60 && min < 3 * 1440 + 19 * 60;
 
     /* ---------- Ícones ---------- */
     var I = {
-      star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>',
       wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>',
       cake: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c2 1.5 4.5 1.5 7 0s5-1.5 7 0M12 12V8M12 5.5c.8-.6.8-1.7 0-2.5-.8.8-.8 1.9 0 2.5z"/></svg>',
       menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v6M7 9h4M17 3c-2 2-2 6 0 8v10"/></svg>',
       users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>',
-      ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'
+      ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+      chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
     };
-
     function wa(texto) { return "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(texto); }
-
-    /* ---------- Links principais ---------- */
-    var links = [
-      {
-        primary: true, icon: I.star, track: "lista_vip", href: S.listaVip,
-        titulo: "Lista VIP · Quinta das Patroas",
-        sub: listaAberta ? "Coloque seu nome até quinta às 19h" : "Abre segunda às 17h",
-        badge: listaAberta ? ["on", "Lista aberta"] : ["off", "Lista fechada"]
-      },
-      { icon: I.wa, track: "reserva", evento: "Contact", href: wa("Olá! Gostaria de reservar um lounge/camarote no Santorini."), titulo: "Reserve seu lounge ou camarote", sub: "Atendimento pelo WhatsApp" },
-      { icon: I.cake, track: "aniversario", evento: "Contact", href: wa("Olá! Quero comemorar meu aniversário no Santorini. Podem me passar as condições?"), titulo: "Comemore seu aniversário", sub: "Monte sua comemoração com a gente" },
-      { icon: I.menu, track: "cardapio", href: S.cardapio, titulo: "Cardápio", sub: "Drinks e gastronomia" },
-      { icon: I.users, track: "comunidade", href: S.comunidadeVip, titulo: "Comunidade VIP Santorini", sub: "Novidades e listas em primeira mão" },
-      { icon: I.ig, track: "instagram", href: S.instagram, titulo: "Siga @santorini.oficiall", sub: "Atrações e fotos da casa" }
-    ];
-    $("links").innerHTML = links.map(function (l) {
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function linkHTML(l) {
       return '<a class="link' + (l.primary ? " primary" : "") + '" href="' + l.href + '" target="_blank" rel="noopener" data-track="' + l.track + '"' + (l.evento ? ' data-evento="' + l.evento + '"' : "") + ">" +
         '<span class="ic" aria-hidden="true">' + l.icon + "</span>" +
-        '<span class="tx"><b>' + l.titulo + "</b><em>" + l.sub + "</em>" +
-        (l.badge ? '<span class="badge ' + l.badge[0] + '">' + l.badge[1] + "</span>" : "") + "</span>" +
+        '<span class="tx"><b>' + l.titulo + "</b><em>" + l.sub + "</em></span>" +
         '<span class="arrow" aria-hidden="true">→</span></a>';
-    }).join("");
-
-    /* ---------- Programação ---------- */
-    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-    var eventos = (S.programacao || []).slice().sort(function (a, b) {
-      // começa pelo dia de hoje e segue a semana
-      return ((a.dia - now.dia + 7) % 7) - ((b.dia - now.dia + 7) % 7);
-    });
-    $("agenda").innerHTML = eventos.map(function (e) {
-      var hoje = e.dia === now.dia;
-      return '<article class="evento' + (e.destaque ? " destaque" : "") + (hoje ? " hoje-ev" : "") + '">' +
-        '<div class="dia"><b>' + DIAS_CURTOS[e.dia] + "</b><span>" + (hoje ? "Hoje" : DIAS[e.dia]) + "</span></div>" +
-        "<div><h3>" + esc(e.titulo) + (hoje ? '<span class="tag-hoje">HOJE</span>' : "") + "</h3>" +
-        (e.horario ? '<p class="hora">' + esc(e.horario) + "</p>" : "") +
-        (e.descricao ? "<p>" + esc(e.descricao) + "</p>" : "") +
-        (e.link ? '<a href="' + esc(e.link) + '" target="_blank" rel="noopener" data-track="agenda_' + e.dia + '">' + esc(e.linkTexto || "Saiba mais") + " →</a>" : "") +
-        "</div></article>";
-    }).join("");
-
-    /* ---------- Hoje ---------- */
-    var deHoje = (S.programacao || []).filter(function (e) { return e.dia === now.dia; });
-    if (deHoje.length) {
-      var e = deHoje[0];
-      $("hoje").innerHTML = "<small>Hoje no Santorini</small><h2>" + esc(e.titulo) + "</h2>" + (e.horario ? "<p>" + esc(e.horario) + "</p>" : "");
-      $("hoje").hidden = false;
     }
+
+    var porDia = {};
+    (S.programacao || []).forEach(function (e) { porDia[e.dia] = e; });
+    var hoje = porDia[now.dia];
+
+    /* ---------- Status ---------- */
+    var st = $("status");
+    if (hoje) { st.classList.add("on"); st.textContent = "Aberto hoje · " + hoje.nome; }
+    else {
+      var prox = null;
+      for (var k = 1; k <= 7 && !prox; k++) prox = porDia[((now.dia - 1 + k) % 7) + 1];
+      st.textContent = "Hoje fechado" + (prox ? " · abrimos " + DIAS[prox.dia].toLowerCase() : "");
+    }
+    if (S.funcionamento) $("funcionamento").textContent = S.funcionamento;
+
+    /* ---------- Reserva (topo) ---------- */
+    $("ctaTop").innerHTML = linkHTML({ primary: true, icon: I.wa, track: "reserva", evento: "Contact",
+      href: wa("Olá! Gostaria de reservar no Santorini."), titulo: "Reserve mesa, lounge ou camarote", sub: "Atendimento rápido pelo WhatsApp" });
+
+    /* ---------- Programação (começa por hoje) ---------- */
+    var html = "", fechados = "";
+    for (var i = 0; i < 7; i++) {
+      var dia = ((now.dia - 1 + i) % 7) + 1;
+      var e = porDia[dia];
+      var ehHoje = i === 0, amanha = i === 1;
+      if (!e) {
+        fechados += '<div class="fechado"><b>' + DIAS_CURTOS[dia] + "</b><span>" + DIAS[dia] + " · Fechado</span></div>";
+        continue;
+      }
+      var shows = (e.atracoes || []).filter(function (a) { return a.data >= now.iso; });
+      var aberto = e.destaque || ehHoje;
+      html += '<details class="dia-card' + (e.destaque ? " destaque" : "") + '"' + (aberto ? " open" : "") + ' data-dia="' + dia + '">' +
+        "<summary>" +
+          '<div class="d"><b>' + DIAS_CURTOS[dia] + "</b><span>" + (ehHoje ? "Hoje" : amanha ? "Amanhã" : DIAS[dia]) + "</span></div>" +
+          '<div class="nm">' +
+            (ehHoje ? '<span class="tag">Hoje</span> ' : "") + (e.destaque ? '<span class="tag alt">Destaque</span>' : "") +
+            "<h3>" + esc(e.nome) + "</h3>" +
+            "<p>" + esc(e.estilo || "") + (e.horario ? ' · <span class="hr">' + esc(e.horario) + "</span>" : "") + "</p>" +
+          "</div>" + I.chev +
+        "</summary>" +
+        '<div class="corpo">' +
+          (e.resumo ? '<p class="resumo">' + esc(e.resumo) + "</p>" : "") +
+          (e.detalhes && e.detalhes.length ? "<ul>" + e.detalhes.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>" : "") +
+          (shows.length ? '<div class="shows"><small>Próximas atrações</small>' + shows.map(function (a) {
+            var p = a.data.split("-"); return "<div>" + p[2] + "/" + p[1] + " · <b>" + esc(a.nome) + "</b></div>"; }).join("") + "</div>" : "") +
+          '<a class="btn-dia" href="' + wa("Olá! Quero reservar para a " + e.nome + " (" + DIAS[dia].toLowerCase() + ").") + '" target="_blank" rel="noopener" data-track="reserva_' + dia + '" data-evento="Contact">' +
+            I.wa + esc(e.cta || "Reservar") + "</a>" +
+        "</div></details>";
+    }
+    $("agenda").innerHTML = html + fechados;
+    document.querySelectorAll("details.dia-card").forEach(function (d) {
+      d.addEventListener("toggle", function () {
+        if (d.open && window.fbq) fbq("trackCustom", "AbriuDia", { dia: d.dataset.dia });
+      });
+    });
+
+    /* ---------- Links secundários ---------- */
+    $("links").innerHTML = [
+      { icon: I.cake, track: "aniversario", evento: "Contact", href: wa("Olá! Quero comemorar meu aniversário no Santorini. Podem me passar as condições?"), titulo: "Comemore seu aniversário", sub: "Monte sua comemoração com a gente" },
+      { icon: I.menu, track: "cardapio", href: S.cardapio, titulo: "Cardápio", sub: "Drinks e gastronomia" },
+      { icon: I.users, track: "comunidade", href: S.comunidadeVip, titulo: "Comunidade VIP Santorini", sub: "Novidades em primeira mão no WhatsApp" },
+      { icon: I.ig, track: "instagram", href: S.instagram, titulo: "Siga @santorini.oficiall", sub: "Atrações e fotos da casa" }
+    ].map(linkHTML).join("");
 
     /* ---------- Local e Instagram ---------- */
     $("local").href = S.mapa;
